@@ -2,10 +2,11 @@ extends Node2D
 var combo_count: int = 0
 var last_collect_time: float = 0.0
 var voice_delay_timer: Timer
-const TARGET_SCORE: int = 30
 const LEVEL_TIME_LIMIT: float = 50.0 # 50 秒校车发车
 var elapsed_time: float = 0.0
 var _audio_unlocked: bool = false
+var is_stunned: bool = false
+var warning_triggered: bool = false
 
 @export var clean_bubble_tex: Texture2D
 @export var dirty_bubble_textures: Array[Texture2D] = []
@@ -56,14 +57,14 @@ var bubble_spawn_timer: Timer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# 1. 先隐藏所有弹窗和遮罩
-	$CanvasLayer2/GameOverPanel.hide()
+	get_viewport().physics_object_picking_sort = true
+	get_viewport().physics_object_picking_first_only = true
 	$CanvasLayer2/CelebrationLabel.hide()
 	outro_overlay.hide()
 	story_panel.hide()
 	countdown_label.hide()
-	
 	# 2. 初始化文本与校车进度条
-	score_label.text = "0 / " + str(TARGET_SCORE)
+	score_label.text = "0"
 	tip_label.text = ""
 	bus_timer_bar.max_value = LEVEL_TIME_LIMIT
 	bus_timer_bar.value = 0.0
@@ -104,7 +105,6 @@ func _ready() -> void:
 		
 func _process(delta):
 	if is_game_over: return
-	parallax_bg.scroll_offset.x -= scroll_speed * delta
 	
 	elapsed_time += delta
 	bus_timer_bar.value = elapsed_time
@@ -116,17 +116,26 @@ func _process(delta):
 	# 最后 10 秒：校车轻微颠簸，提醒宝宝“快发车啦！”
 	if LEVEL_TIME_LIMIT - elapsed_time <= 10.0:
 		bus_icon.position.y = -14.0 + sin(elapsed_time * 28.0) * 3.0
+		
+		# 进度条在红色与浅红之间呼吸闪烁
+		var flash = (sin(elapsed_time * 12.0) + 1.0) * 0.5
+		bus_timer_bar.self_modulate = Color(1.0, 0.25, 0.25).lerp(Color(1.0, 0.75, 0.75), flash)
+		
+		if not warning_triggered:
+			warning_triggered = true
+			if has_node("WarningSound"):
+				$WarningSound.play()
 	
 	# 时间到，校车开走了！
 	if elapsed_time >= LEVEL_TIME_LIMIT:
-		game_over("Oops! The school bus left!")
+		level_clear()
 		
 func add_score(item_pos):
 	if is_game_over: return
 	
 	score += 1
-	score_label.text = str(score) + " / " + str(TARGET_SCORE)
-	
+	score_label.text = str(score)
+	$Player.jump_happy()
 	# 1. 短音效：每次吃都立刻响，保留连击升调
 	var now = Time.get_ticks_msec() / 1000.0
 	if now - last_collect_time < 1.8:
@@ -146,39 +155,29 @@ func add_score(item_pos):
 	var tween = create_tween()
 	tween.tween_property(score_board, "scale", Vector2(1.18, 1.18), 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(score_board, "scale", Vector2(1.0, 1.0), 0.15).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	# 判断是否达到过关目标
-	if score >= TARGET_SCORE:
-		level_clear()
-
-func game_over(reason: String = "Take a Break!"):
-	if is_game_over: return
-	is_game_over = true
-	
-	$Player.hurt()
-	
-	var panel = $CanvasLayer2/GameOverPanel
-	panel.get_node("GameOver").text = reason
-	panel.show()
-	panel.pivot_offset = panel.size / 2.0
-	panel.scale = Vector2(0.5, 0.5)
-	var tween = create_tween()
-	tween.tween_property(panel, "scale", Vector2(1.0, 1.0), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func level_clear():
+	if has_node("WarningSound"):
+		$WarningSound.stop()
 	if is_game_over: return
 	is_game_over = true
+	bubble_spawn_timer.stop()
 	$BGMPlayer.stop()
 	$Player.process_mode = Node.PROCESS_MODE_DISABLED
+	get_tree().call_group("bubbles", "queue_free")
 	
 	# 1. 播放欢呼音效
 	if has_node("CheerSound"):
 		$CheerSound.play()
-	
+	var is_new_record = Global.update_best_score(score)
 	# 2. 弹出大号庆祝横幅（Q 弹放大）
 	var banner = $CanvasLayer2/CelebrationLabel
+	if is_new_record and score > 0:
+		banner.text = "NEW BEST!\nYou got " + str(score) + " drops!"
+	else:
+		banner.text = "Great Job! " + str(score) + " drops!\nBest: " + str(Global.best_score)
 	banner.show()
-	banner.pivot_offset = banner.size / 2.0
-	banner.scale = Vector2(0.2, 0.2)
+	
 	var b_tween = create_tween()
 	b_tween.tween_property(banner, "scale", Vector2(1.15, 1.15), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	b_tween.tween_property(banner, "scale", Vector2(1.0, 1.0), 0.15)
@@ -241,6 +240,7 @@ func start_countdown() -> void:
 		t.tween_property(countdown_label, "scale", Vector2(1.0, 1.0), 0.15)
 		await get_tree().create_timer(0.8).timeout
 	countdown_label.hide()
+	$Player.show()
 	start_game()
 	
 func start_game() -> void:
@@ -298,6 +298,7 @@ func _on_start_button_pressed() -> void:
 	)
 	
 func start_story_intro() -> void:
+	$Player.hide()
 	is_in_story_intro = true
 	dialogue_index = 0
 	story_panel.show()
@@ -305,16 +306,22 @@ func start_story_intro() -> void:
 	
 func _show_current_dialogue() -> void:
 	dialogue_label.text = intro_dialogues[dialogue_index]
+	
+	# 咕噜说话时配合蹦一下
+	$Player.jump_happy()
+	
+	# 气泡从左下角小尾巴处 Q 弹弹出（更有“从嘴里说出来”的感觉）
 	var bubble = $CanvasLayer2/StoryIntroPanel/SpeechBubble
-	bubble.pivot_offset = bubble.size / 2.0
-	bubble.scale = Vector2(0.9, 0.9)
-	create_tween().tween_property(bubble, "scale", Vector2(1.0, 1.0), 0.2).set_trans(Tween.TRANS_BACK)
+	bubble.pivot_offset = Vector2(40, bubble.size.y)
+	bubble.scale = Vector2(0.85, 0.85)
+	create_tween().tween_property(bubble, "scale", Vector2(1.0, 1.0), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	
 	if dialogue_index < intro_voices.size() and intro_voices[dialogue_index] != null:
 		story_voice.stream = intro_voices[dialogue_index]
 		story_voice.play()
 		
 func start_outro_slideshow() -> void:
+	$CanvasLayer2/OutroOverlay/VBoxContainer/BestScoreLabel.text = "Best Score: " + str(Global.best_score)
 	tip_label.text = ""
 	outro_overlay.modulate.a = 0.0
 	outro_overlay.show()
@@ -392,29 +399,66 @@ func _spawn_one_bubble(is_dirty: bool, speed_mult: float) -> void:
 	var b = bubble_scene.instantiate()
 	b.add_to_group("bubbles")
 	var screen = get_viewport_rect().size
-	b.position = Vector2(randf_range(100, screen.x - 100), randf_range(160, screen.y - 120))
+	
+	# 随机选择从哪条边飞进来：0左、1右、2上、3下
+	var side = randi() % 4
+	var start_pos = Vector2.ZERO
+	match side:
+		0: start_pos = Vector2(-60, randf_range(120, screen.y - 80))
+		1: start_pos = Vector2(screen.x + 60, randf_range(120, screen.y - 80))
+		2: start_pos = Vector2(randf_range(80, screen.x - 80), -60)
+		3: start_pos = Vector2(randf_range(80, screen.x - 80), screen.y + 60)
+	
+	# 瞄准屏幕中间区域的一个随机点，保证泡泡一定会穿过屏幕
+	var target_pos = Vector2(
+		randf_range(screen.x * 0.25, screen.x * 0.75),
+		randf_range(screen.y * 0.25, screen.y * 0.75)
+	)
+	var move_dir = (target_pos - start_pos).normalized()
+	
+	b.position = start_pos
 	var tex = dirty_bubble_textures.pick_random() if is_dirty else clean_bubble_tex
 	add_child(b)
-	b.setup(tex, is_dirty, speed_mult)
+	b.setup(tex, is_dirty, speed_mult, move_dir)
 
 # 泡泡被戳破时的统一回调
 func on_bubble_popped(bubble: Area2D) -> void:
-	# 无论干净还是脏水，都有爆炸特效增加互动感
+	if is_stunned: return # 晕眩期间忽略一切点击
+	
 	var burst = star_burst_scene.instantiate()
 	burst.position = bubble.position
 	add_child(burst)
 	
 	if not bubble.is_dirty:
-		# 戳到干净水：加分 + 连击升调 + 延迟播报 "Water!"
 		add_score(bubble.position)
 	else:
-		# 戳到脏水：零挫败温柔反馈（不直接 Game Over，咕噜抖一下 + 提示音）
-		if has_node("DirtySound"):
-			$DirtySound.play()
-		# 可以给咕噜做一个可爱的左右摇头/抖动反馈
-		var p_tween = create_tween()
-		var orig_x = $Player.position.x
+		_trigger_dirty_penalty()
+		
+func _trigger_dirty_penalty() -> void:
+	is_stunned = true
+	
+	# 1. 扣除 1 分（最低为 0，不出现负数）
+	score = max(0, score - 1)
+	score_label.text = str(score)
+	
+	# 2. 播放脏水提示音 + 计分板闪红提醒
+	if has_node("DirtySound"):
+		$DirtySound.play()
+	var s_tween = create_tween()
+	score_board.modulate = Color(1.0, 0.45, 0.45) # 闪红
+	s_tween.tween_property(score_board, "modulate", Color.WHITE, 0.4)
+	
+	# 3. 咕噜切换受伤表情 + 左右抖动
+	$Player.hurt()
+	var p_tween = create_tween()
+	var orig_x = $Player.position.x
+	for i in range(3):
 		p_tween.tween_property($Player, "position:x", orig_x - 10, 0.06)
 		p_tween.tween_property($Player, "position:x", orig_x + 10, 0.06)
-		p_tween.tween_property($Player, "position:x", orig_x, 0.06)
+	p_tween.tween_property($Player, "position:x", orig_x, 0.06)
 	
+	# 4. 静止/晕眩 1.2 秒后恢复正常
+	await get_tree().create_timer(1.2).timeout
+	if not is_game_over:
+		is_stunned = false
+		$Player.get_node("AnimatedSprite2D").play("idle")

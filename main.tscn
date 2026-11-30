@@ -38,6 +38,7 @@
 [ext_resource type="AudioStream" uid="uid://p00u23vb8u6s" path="res://audio/MainMusic.wav" id="21_getpj"]
 [ext_resource type="Texture2D" uid="uid://dueh55qyct83n" path="res://Tanghulu_rush/idle.png" id="25_kq58d"]
 [ext_resource type="AudioStream" uid="uid://bxo4f6lqif1sf" path="res://audio/wakeupWater.wav" id="26_lswn8"]
+[ext_resource type="AudioStream" uid="uid://r02ao5dbv0bv" path="res://audio/tiktok.wav" id="39_come4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f1bjn"]
 size = Vector2(1275, 16.5)
@@ -54,6 +55,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_kq58d")
+}],
+"loop": 1,
+"name": &"idle",
 "speed": 5.0
 }, {
 "frames": [{
@@ -129,21 +138,6 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yaehf"]
-bg_color = Color(1, 0.99215686, 0.9607843, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.41960785, 0.29803923, 0.22745098, 0.23529412)
-shadow_size = 4
-shadow_offset = Vector2(0, 6)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
 bg_color = Color(0.36078432, 0.7882353, 0.56078434, 1)
 border_width_left = 4
@@ -181,20 +175,20 @@ corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seu75"]
-content_margin_left = 18.0
-content_margin_top = 22.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
 bg_color = Color(1, 0.99215686, 0.9607843, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
 border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
 shadow_color = Color(0.41960785, 0.29803923, 0.22745098, 0.19607843)
 shadow_size = 2
 shadow_offset = Vector2(0, 4)
@@ -248,7 +242,7 @@ shape = SubResource("CapsuleShape2D_f1bjn")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=132644781]
 scale = Vector2(0.59799385, 0.5979939)
 sprite_frames = SubResource("SpriteFrames_f1bjn")
-animation = &"run"
+animation = &"idle"
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="Player" unique_id=1704982917]
 stream = ExtResource("13_w48qg")
@@ -337,58 +331,6 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1977675233]
-
-[node name="GameOverPanel" type="Panel" parent="CanvasLayer2" unique_id=698246340]
-visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -110.0
-offset_right = 180.0
-offset_bottom = 110.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yaehf")
-
-[node name="GameOver" type="Label" parent="CanvasLayer2/GameOverPanel" unique_id=435891677]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -52.0
-offset_top = -11.5
-offset_right = 52.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-theme_override_font_sizes/font_size = 36
-text = "Take a Break!"
-horizontal_alignment = 1
-
-[node name="Button" type="Button" parent="CanvasLayer2/GameOverPanel" unique_id=578488936]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -90.0
-offset_top = -56.0
-offset_right = 90.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_074og")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cegan")
-theme_override_styles/hover = SubResource("StyleBoxFlat_82xsv")
-text = "Restart"
 
 [node name="IntroOverlay" type="Control" parent="CanvasLayer2" unique_id=2004411384]
 layout_mode = 3
@@ -557,8 +499,13 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
 theme_override_font_sizes/font_size = 24
 
+[node name="BestScoreLabel" type="Label" parent="CanvasLayer2/OutroOverlay/VBoxContainer" unique_id=824778964]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_font_sizes/font_size = 28
+
 [node name="StoryIntroPanel" type="Control" parent="CanvasLayer2" unique_id=1041515866]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -574,14 +521,23 @@ color = Color(0.41960785, 0.29803923, 0.22745098, 0.21568628)
 
 [node name="GuluPortrait" type="TextureRect" parent="CanvasLayer2/StoryIntroPanel" unique_id=19957378]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 369.0
+offset_top = 245.0
+offset_right = 712.0
+offset_bottom = 703.1274
 texture = ExtResource("25_kq58d")
+expand_mode = 1
 
 [node name="SpeechBubble" type="PanelContainer" parent="CanvasLayer2/StoryIntroPanel" unique_id=1106069741]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -109.0
+offset_top = 133.0
+offset_right = 351.0
+offset_bottom = 215.0
+grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_seu75")
 
 [node name="DialogueLabel" type="Label" parent="CanvasLayer2/StoryIntroPanel/SpeechBubble" unique_id=1452308088]
@@ -589,6 +545,19 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 0.21568628)
 theme_override_font_sizes/font_size = 30
 autowrap_mode = 2
+
+[node name="TailFill" type="Polygon2D" parent="CanvasLayer2/StoryIntroPanel/SpeechBubble" unique_id=624073282]
+position = Vector2(90.99997, 82)
+scale = Vector2(1.2380953, 1.2812499)
+color = Color(1, 0.99215686, 0.9607843, 1)
+polygon = PackedVector2Array(0, -6, 30, -6, 8.016541, 10.749329, -12, 26)
+
+[node name="TailBorder" type="Line2D" parent="CanvasLayer2/StoryIntroPanel/SpeechBubble" unique_id=813775854]
+position = Vector2(91, 82)
+points = PackedVector2Array(0, -2, -12, 26, 30, -2)
+width = 5.0
+default_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+joint_mode = 2
 
 [node name="VoicePlayer" type="AudioStreamPlayer" parent="CanvasLayer2/StoryIntroPanel" unique_id=1235957809]
 
@@ -638,7 +607,9 @@ playback_type = 1
 stream = ExtResource("26_lswn8")
 playback_type = 1
 
-[connection signal="pressed" from="CanvasLayer2/GameOverPanel/Button" to="." method="_on_button_pressed"]
+[node name="WarningSound" type="AudioStreamPlayer" parent="." unique_id=447777239]
+stream = ExtResource("39_come4")
+
 [connection signal="pressed" from="CanvasLayer2/IntroOverlay/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="CanvasLayer2/OutroOverlay/VBoxContainer/HBoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]
 [connection signal="pressed" from="CanvasLayer2/OutroOverlay/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
