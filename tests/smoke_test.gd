@@ -18,7 +18,15 @@ func check(cond: bool, label: String) -> void:
 
 
 func _run() -> void:
-	var packed = load("res://main.tscn")
+	# 存档隔离：开场/剧情标记现在会持久化，测试必须从未看过的状态开始，结束后还原。
+	# 注意：--script 主脚本里不能直接用 autoload 标识符 Global，要从根节点取。
+	var g = root.get_node("Global")
+	var old_intro = g.has_played_intro
+	var old_story = g.has_played_story
+	g.has_played_intro = false
+	g.has_played_story = false
+
+	var packed = load("res://scenes/main/main.tscn")
 	check(packed != null, "main.tscn 加载成功")
 	var m = packed.instantiate()
 	root.add_child(m)
@@ -45,6 +53,22 @@ func _run() -> void:
 	check(audio.get_node("ReadyGoSound").playing, "倒计时 readyGo 正在播放")
 	await create_timer(3.6).timeout
 	check(m.state == m.State.PLAYING, "倒计时结束进入 PLAYING")
+
+	# 切后台暂停 / 继续 / 静音 / 总线 / 角色类型
+	m.pause_game()
+	check(paused, "切后台暂停生效")
+	check(m.get_node("HUD/PausedOverlay").visible, "暂停遮罩显示")
+	m.resume_game()
+	check(not paused, "点击继续恢复游戏")
+	m._on_mute_toggled(true)
+	check(audio.is_muted(), "静音开关生效")
+	m._on_mute_toggled(false)
+	check(not audio.is_muted(), "取消静音")
+	check(audio.bgm.bus == &"Music", "BGM 走 Music 总线")
+	check(audio.collect_sound.bus == &"SFX", "短音效走 SFX 总线")
+	check(audio.word_voice.bus == &"Voice", "配音走 Voice 总线")
+	check(AudioServer.get_bus_count() >= 4, "总线布局包含 Music/SFX/Voice")
+	check(not (m.get_node("Player") is CharacterBody2D), "角色不再使用物理刚体")
 
 	m.add_score(Vector2(400, 300))
 	await process_frame
@@ -89,10 +113,30 @@ func _run() -> void:
 			stars_drawn = false
 	check(stars_drawn, "三颗星均为代码绘制的十顶点五角星")
 
+	# 歌词时间轴与切词（播放位置驱动在 headless Dummy 声卡下无法验证，单列说明）
+	outro._build_timings()
+	var music = audio.outro_bgm
+	var duration = music.stream.get_length()
+	check(outro._timings.size() == outro.lyrics.size(), "歌词时间轴句数一致")
+	check(abs(outro._timings[1] - duration / outro.lyrics.size()) < 0.01, "时间轴按音乐长度均分")
+	check(outro._lyric_index_at(0.0) == 0, "0 秒对应第 1 句")
+	check(outro._lyric_index_at(duration * 0.5) == 6, "音乐过半对应第 7 句")
+	check(outro._lyric_index_at(duration - 0.01) == 11, "音乐结尾对应最后一句")
+	check(music.stream.loop, "结算音乐已设置循环")
+	outro._syncing = false # 先停掉音乐驱动，否则 _process 会立刻按播放位置切回去
+	outro._transition_to_lyric(3)
+	await create_timer(0.6).timeout
+	check(outro.lyric_label.text == outro.lyrics[3], "切词后字幕内容正确")
+	print("音乐播放位置(headless 为 Dummy 声卡，仅供参照): ", music.get_playback_position())
+
 	# 释放场景，避免退出时的对象泄漏告警
 	m.queue_free()
 	await process_frame
 	await process_frame
+
+	g.has_played_intro = old_intro
+	g.has_played_story = old_story
+	g.save_progress()
 
 	print()
 	if failures.is_empty():

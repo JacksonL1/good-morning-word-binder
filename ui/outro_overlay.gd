@@ -1,12 +1,20 @@
 extends Control
-# 通关结算：成绩卡片（得分 / 星级 / 历史最佳 / 新纪录徽章）+ 照片歌词轮播。
+# 通关结算：成绩卡片（得分 / 星级 / 历史最佳 / 新纪录徽章）+ 照片歌词。
+# 歌词跟随音乐播放位置切换，不再用固定间隔轮播（解决“音乐快、字幕慢”）。
 
 signal replay_pressed
 signal next_pressed
 
 @export var slides: Array[Texture2D] = []
 @export var lyrics: Array[String] = []
-@export var slide_interval: float = 3.5
+# 每句歌词在音乐里的开始秒数，与 lyrics 一一对应。
+# 留空 = 按音乐总长均分，保证歌词与音乐同起同落；要逐句精确对齐就填这个数组。
+@export var lyric_timings: Array[float] = []
+# 整体偏移（秒）：字幕偏晚就填正值让它提前，偏早就填负值让它延后
+@export var lyric_offset: float = 0.0
+# 打开后每次切词都在控制台打印当前音乐时间，方便逐句校准 lyric_timings
+@export var debug_lyric_sync: bool = false
+
 @export var two_star_score: int = 15
 @export var three_star_score: int = 30
 
@@ -21,15 +29,16 @@ signal next_pressed
 @onready var slide_image: TextureRect = $SlideImage
 @onready var stars_row: HBoxContainer = $Center/VBox/ResultCard/CardVBox/StarsRow
 
-var _index: int = 0
-var _timer: Timer
+# 由 Main 注入的结算音乐播放器（AudioDirector/OutroBGMPlayer）
+var music_player: AudioStreamPlayer
+
+var _index: int = -1
+var _timings: PackedFloat32Array = []
+var _syncing: bool = false
+var _tween: Tween
 
 
 func _ready() -> void:
-	_timer = Timer.new()
-	_timer.wait_time = slide_interval
-	_timer.timeout.connect(_next_slide)
-	add_child(_timer)
 	$Center/VBox/ButtonRow/ReplayButton.pressed.connect(func(): replay_pressed.emit())
 	$Center/VBox/ButtonRow/NextButton.pressed.connect(func(): next_pressed.emit())
 	_build_stars()
@@ -49,15 +58,81 @@ func open(score: int, best: int, is_new_record: bool) -> void:
 	card.scale = Vector2(0.8, 0.8)
 	create_tween().tween_property(card, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
+	# 先立即显示第一句，之后交给 _process 按音乐时间驱动
+	_build_timings()
 	_index = 0
-	_update_content()
-	if max(slides.size(), lyrics.size()) > 1:
-		_timer.start()
+	_set_lyric_content(0)
+	_syncing = true
 
 
 func close() -> void:
-	_timer.stop()
+	_syncing = false
+	if _tween and _tween.is_running():
+		_tween.kill()
 	hide()
+
+
+func _process(_delta: float) -> void:
+	if not _syncing or music_player == null or lyrics.is_empty():
+		return
+
+	# 音乐循环时播放位置会回到 0，歌词因此同步回到第一句
+	var pos = music_player.get_playback_position() + lyric_offset
+	var idx = _lyric_index_at(pos)
+	if idx >= 0 and idx != _index:
+		_transition_to_lyric(idx)
+
+
+func _build_timings() -> void:
+	_timings.clear()
+	if lyrics.is_empty():
+		return
+
+	if lyric_timings.size() == lyrics.size():
+		_timings = PackedFloat32Array(lyric_timings)
+		return
+
+	# 默认按音乐总长均分：12 句歌词与整段音乐等长，不再出现音乐唱完字幕还没走完
+	var duration = 0.0
+	if music_player and music_player.stream:
+		duration = music_player.stream.get_length()
+	if duration <= 0.0:
+		duration = 3.0 * lyrics.size()
+	for i in range(lyrics.size()):
+		_timings.append(duration * i / float(lyrics.size()))
+
+
+func _lyric_index_at(pos: float) -> int:
+	var idx = -1
+	for i in range(_timings.size()):
+		if pos >= _timings[i]:
+			idx = i
+		else:
+			break
+	return idx
+
+
+func _transition_to_lyric(idx: int) -> void:
+	_index = idx # 先记录，避免过渡期间每帧重复触发
+	if debug_lyric_sync:
+		print("[lyric] #%d @ %.2fs  %s" % [idx, music_player.get_playback_position(), lyrics[idx]])
+
+	if _tween and _tween.is_running():
+		_tween.kill()
+	_tween = create_tween().set_parallel(true)
+	_tween.tween_property(slide_image, "modulate:a", 0.0, 0.15)
+	_tween.tween_property(lyric_label, "modulate:a", 0.0, 0.15)
+	_tween.chain().tween_callback(_set_lyric_content.bind(idx))
+	_tween.chain().set_parallel(true)
+	_tween.tween_property(slide_image, "modulate:a", 1.0, 0.2)
+	_tween.tween_property(lyric_label, "modulate:a", 1.0, 0.2)
+
+
+func _set_lyric_content(idx: int) -> void:
+	if lyrics.size() > 0:
+		lyric_label.text = lyrics[idx % lyrics.size()]
+	if slides.size() > 0:
+		slide_image.texture = slides[idx % slides.size()]
 
 
 func show_next_tip() -> void:
@@ -120,26 +195,3 @@ func _calc_stars(score: int) -> int:
 	if score >= 1:
 		return 1
 	return 0
-
-
-func _next_slide() -> void:
-	var max_count = max(slides.size(), lyrics.size())
-	if max_count <= 1:
-		return
-	_index = (_index + 1) % max_count
-
-	var tween = create_tween().set_parallel(true)
-	tween.tween_property(slide_image, "modulate:a", 0.0, 0.35)
-	tween.tween_property(lyric_label, "modulate:a", 0.0, 0.35)
-	tween.chain().tween_callback(_update_content)
-
-	var tween_in = tween.chain().set_parallel(true)
-	tween_in.tween_property(slide_image, "modulate:a", 1.0, 0.35)
-	tween_in.tween_property(lyric_label, "modulate:a", 1.0, 0.35)
-
-
-func _update_content() -> void:
-	if slides.size() > 0:
-		slide_image.texture = slides[_index % slides.size()]
-	if lyrics.size() > 0:
-		lyric_label.text = lyrics[_index % lyrics.size()]

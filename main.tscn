@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://l01ix4wv01sy"]
+[gd_scene format=3 uid="uid://dch8bsfrxscgt"]
 
-[ext_resource type="Script" uid="uid://dbfdj3kqkkjw5" path="res://Main.gd" id="1_main"]
+[ext_resource type="Script" path="res://Main.gd" id="1_main"]
 [ext_resource type="Texture2D" uid="uid://dydcv460mi8lr" path="res://Tanghulu_rush/bg_bedroom.jpg" id="2_bg"]
-[ext_resource type="Script" uid="uid://c02callyricgw" path="res://Player.gd" id="3_player"]
-[ext_resource type="Script" uid="uid://c32xw03w5us2i" path="res://Shadow.gd" id="4_shadow"]
+[ext_resource type="Script" path="res://Player.gd" id="3_player"]
+[ext_resource type="Script" path="res://Shadow.gd" id="4_shadow"]
 [ext_resource type="Texture2D" uid="uid://sop3jn2173ar" path="res://Tanghulu_rush/item/waterBubble.png" id="5_clean"]
 [ext_resource type="Texture2D" uid="uid://0sbac4tabt63" path="res://Tanghulu_rush/item/dirty_water.png" id="6_d0"]
 [ext_resource type="Texture2D" uid="uid://cs0xpaxy3neya" path="res://Tanghulu_rush/item/monster_water.png" id="7_d1"]
@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="20_hud"]
 [ext_resource type="PackedScene" path="res://ui/intro_overlay.tscn" id="21_intro"]
 [ext_resource type="PackedScene" path="res://ui/outro_overlay.tscn" id="22_outro"]
-[ext_resource type="PackedScene" path="res://ui/story_intro_panel.tscn" id="23_story"]
+[ext_resource type="PackedScene" uid="uid://dgf6kk8d5gtn1" path="res://ui/story_intro_panel.tscn" id="23_story"]
 [ext_resource type="PackedScene" path="res://systems/audio_director.tscn" id="24_audio"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
@@ -85,23 +85,23 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=2072337184]
 position = Vector2(165, 0)
 script = ExtResource("1_main")
 clean_bubble_tex = ExtResource("5_clean")
 dirty_bubble_textures = Array[Texture2D]([ExtResource("6_d0"), ExtResource("7_d1"), ExtResource("8_d2")])
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1068698678]
 
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1571829097]
 motion_mirroring = Vector2(3665, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=606980033]
 scale = Vector2(0.79, 0.79)
 texture = ExtResource("2_bg")
 centered = false
 
-[node name="ColorRect" type="ColorRect" parent="ParallaxBackground"]
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground" unique_id=1517711196]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -110,43 +110,42 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0.98039216, 0.9411765, 0.25490198)
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=43129187]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1959197342]
 position = Vector2(477, 724)
 shape = SubResource("RectangleShape2D_ground")
 
-[node name="Player" type="CharacterBody2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=756411110]
 position = Vector2(-21, 578)
 scale = Vector2(0.75, 0.75)
 script = ExtResource("3_player")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2089731304]
 position = Vector2(0, 21.333334)
 shape = SubResource("CapsuleShape2D_player")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1745255221]
 scale = Vector2(0.59799385, 0.5979939)
 sprite_frames = SubResource("SpriteFrames_player")
 animation = &"idle"
 
-[node name="JumpSound" type="AudioStreamPlayer" parent="Player"]
+[node name="JumpSound" type="AudioStreamPlayer" parent="Player" unique_id=572879879]
 stream = ExtResource("19_jumpsound")
 volume_db = -10.0
-playback_type = 0
 
-[node name="Shadow" type="Node2D" parent="Player"]
+[node name="Shadow" type="Node2D" parent="Player" unique_id=2082561281]
 z_index = -1
 script = ExtResource("4_shadow")
 
-[node name="HUD" parent="." instance=ExtResource("20_hud")]
+[node name="HUD" parent="." unique_id=157171241 instance=ExtResource("20_hud")]
 
-[node name="Screens" type="CanvasLayer" parent="."]
+[node name="Screens" type="CanvasLayer" parent="." unique_id=1715160487]
 
-[node name="IntroOverlay" parent="Screens" instance=ExtResource("21_intro")]
+[node name="IntroOverlay" parent="Screens" unique_id=1708259087 instance=ExtResource("21_intro")]
 
-[node name="OutroOverlay" parent="Screens" instance=ExtResource("22_outro")]
+[node name="OutroOverlay" parent="Screens" unique_id=33693936 instance=ExtResource("22_outro")]
 
-[node name="StoryIntroPanel" parent="Screens" instance=ExtResource("23_story")]
+[node name="StoryIntroPanel" parent="Screens" unique_id=243865487 instance=ExtResource("23_story")]
 
-[node name="AudioDirector" parent="." instance=ExtResource("24_audio")]
+[node name="AudioDirector" parent="." unique_id=1831830198 instance=ExtResource("24_audio")]

@@ -23,8 +23,8 @@ const MAX_BUBBLES: int = 12 # 同屏泡泡上限，避免太乱点不到
 @onready var outro_overlay = $Screens/OutroOverlay
 @onready var audio = $AudioDirector
 
-var bubble_scene = preload("res://Bubble.tscn")
-var star_burst_scene = preload("res://StarBurst.tscn")
+var bubble_scene = preload("res://scenes/bubble/Bubble.tscn")
+var star_burst_scene = preload("res://scenes/effects/StarBurst.tscn")
 var floating_text_scene = preload("res://ui/floating_text.tscn")
 
 var score: int = 0
@@ -52,13 +52,18 @@ func _ready() -> void:
 	bubble_spawn_timer.timeout.connect(_spawn_bubble_loop)
 	add_child(bubble_spawn_timer)
 
+	# 结算歌词要跟着音乐走，把播放器交给结算界面
+	outro_overlay.music_player = audio.outro_bgm
+
 	intro_overlay.start_pressed.connect(_on_intro_start_pressed)
 	outro_overlay.replay_pressed.connect(_on_replay_button_pressed)
 	outro_overlay.next_pressed.connect(_on_next_button_pressed)
+	hud.resume_requested.connect(resume_game)
+	hud.mute_toggled.connect(_on_mute_toggled)
 
-	# 首次进游戏播开场，重玩直接倒计时
+	# 首次进游戏播开场，重玩直接倒计时（看过会写进存档，刷新页面也记得）
 	if not Global.has_played_intro:
-		Global.has_played_intro = true
+		Global.mark_intro_played()
 		start_intro_slideshow()
 	else:
 		start_countdown()
@@ -91,7 +96,7 @@ func _on_intro_start_pressed() -> void:
 	audio.stop_intro_bgm()
 	await intro_overlay.close()
 	if not Global.has_played_story:
-		Global.has_played_story = true
+		Global.mark_story_played()
 		start_story_intro()
 	else:
 		start_countdown()
@@ -209,6 +214,34 @@ func _on_replay_button_pressed() -> void:
 
 func _on_next_button_pressed() -> void:
 	outro_overlay.show_next_tip()
+
+
+# ---------- 切后台暂停 / 静音 ----------
+
+func _notification(what: int) -> void:
+	# 切到别的窗口或浏览器标签页时自动暂停，避免孩子切回来就直接结束
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		pause_game()
+
+
+func pause_game() -> void:
+	if state != State.PLAYING or get_tree().paused:
+		return
+	get_tree().paused = true
+	hud.show_pause(true)
+	audio.set_streams_paused(true)
+
+
+func resume_game() -> void:
+	if not get_tree().paused:
+		return
+	get_tree().paused = false
+	hud.show_pause(false)
+	audio.set_streams_paused(false)
+
+
+func _on_mute_toggled(muted: bool) -> void:
+	audio.set_muted(muted)
 
 
 # ---------- 计分与惩罚 ----------

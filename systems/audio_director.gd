@@ -56,6 +56,11 @@ func stop_intro_bgm(fade: bool = true) -> void:
 
 func play_outro_bgm() -> void:
 	outro_bgm.volume_db = 0.0
+	# 结算音乐循环播放，歌词按播放位置跟着循环，不会出现音乐停了字幕还在走
+	if outro_bgm.stream is AudioStreamOggVorbis:
+		outro_bgm.stream.loop = true
+	elif outro_bgm.stream is AudioStreamWAV:
+		outro_bgm.stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	outro_bgm.play()
 
 
@@ -97,3 +102,18 @@ func schedule_word_voice() -> void:
 func _on_word_voice_timeout() -> void:
 	if not word_voice.playing:
 		word_voice.play()
+
+
+# 切后台时统一暂停/恢复声音（剧情配音在 StoryIntroPanel 里，由 Main 单独处理）
+func set_streams_paused(paused: bool) -> void:
+	for player in [bgm, intro_bgm, outro_bgm, collect_sound, word_voice, cheer_sound, ready_go_sound, warning_sound, dirty_sound]:
+		player.stream_paused = paused
+
+
+# 家长静音开关：直接静音 Master 总线，音乐、音效、配音一起生效
+func set_muted(muted: bool) -> void:
+	AudioServer.set_bus_mute(0, muted)
+
+
+func is_muted() -> bool:
+	return AudioServer.is_bus_mute(0)

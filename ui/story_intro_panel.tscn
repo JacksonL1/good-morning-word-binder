@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dgf6kk8d5gtn1"]
 
-[ext_resource type="Script" path="res://ui/story_intro_panel.gd" id="1_story"]
+[ext_resource type="Script" uid="uid://dq6g3uuridy6h" path="res://ui/story_intro_panel.gd" id="1_story"]
 [ext_resource type="Texture2D" uid="uid://dueh55qyct83n" path="res://Tanghulu_rush/idle.png" id="2_idle"]
 [ext_resource type="AudioStream" uid="uid://idxq1nga2r0m" path="res://audio/Intro_Gulu.wav" id="3_v0"]
 [ext_resource type="AudioStream" uid="uid://bv4c6w1fcyy0w" path="res://audio/intro_ready.wav" id="4_v1"]
@@ -26,8 +26,7 @@ shadow_color = Color(0.41960785, 0.29803923, 0.22745098, 0.19607843)
 shadow_size = 2
 shadow_offset = Vector2(0, 4)
 
-[node name="StoryIntroPanel" type="Control"]
-visible = false
+[node name="StoryIntroPanel" type="Control" unique_id=396458231]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,7 +36,7 @@ grow_vertical = 2
 script = ExtResource("1_story")
 voices = Array[AudioStream]([ExtResource("3_v0"), ExtResource("4_v1"), ExtResource("5_v2"), ExtResource("6_v3")])
 
-[node name="BgDim" type="ColorRect" parent="."]
+[node name="BgDim" type="ColorRect" parent="." unique_id=880937415]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -47,16 +46,16 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.41960785, 0.29803923, 0.22745098, 0.21568628)
 
-[node name="GuluPortrait" type="TextureRect" parent="."]
+[node name="GuluPortrait" type="TextureRect" parent="." unique_id=1946668130]
 layout_mode = 0
 offset_left = 369.0
-offset_top = 245.0
-offset_right = 712.0
+offset_top = 270.37732
+offset_right = 693.0
 offset_bottom = 703.1274
 texture = ExtResource("2_idle")
 expand_mode = 1
 
-[node name="SpeechBubble" type="PanelContainer" parent="."]
+[node name="SpeechBubble" type="PanelContainer" parent="." unique_id=680591984]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -68,10 +67,11 @@ offset_bottom = 215.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
 
-[node name="DialogueLabel" type="Label" parent="SpeechBubble"]
+[node name="DialogueLabel" type="Label" parent="SpeechBubble" unique_id=672979452]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
 theme_override_font_sizes/font_size = 30
 autowrap_mode = 2
 
-[node name="VoicePlayer" type="AudioStreamPlayer" parent="."]
+[node name="VoicePlayer" type="AudioStreamPlayer" parent="." unique_id=438610678]
+bus = &"Voice"

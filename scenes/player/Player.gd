@@ -1,4 +1,5 @@
-extends CharacterBody2D
+extends Node2D
+# 角色纯表现层：动画、开心跳、受伤。没有物理需求，不使用 CharacterBody2D。
 
 var base_y: float = 0.0
 var jump_tween: Tween

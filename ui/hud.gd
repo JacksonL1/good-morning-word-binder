@@ -1,6 +1,10 @@
 extends CanvasLayer
-# HUD：计分板、校车倒计时进度条、开场倒数、通关横幅。
-# 只负责显示，不持有任何游戏规则。
+# HUD：计分板、校车倒计时进度条、开场倒数、通关横幅、静音开关、暂停遮罩。
+# 只负责显示，不持有游戏规则。hud.tscn 里 process_mode = ALWAYS，
+# 所以游戏暂停时「继续」和「静音」仍然可以点。
+
+signal resume_requested
+signal mute_toggled(muted: bool)
 
 @onready var score_board: PanelContainer = $ScoreBoard
 @onready var score_label: Label = $ScoreBoard/HBoxContainer/ScoreLabel
@@ -8,11 +12,18 @@ extends CanvasLayer
 @onready var bus_icon: TextureRect = $BusTimerBar/BusIcon
 @onready var countdown_label: Label = $CountdownLabel
 @onready var banner: Label = $CelebrationLabel
+@onready var paused_overlay: Control = $PausedOverlay
+@onready var sound_button: Button = $SoundButton
+
+var _muted: bool = false
 
 
 func _ready() -> void:
 	countdown_label.hide()
 	banner.hide()
+	paused_overlay.hide()
+	$PausedOverlay/Center/VBox/ContinueButton.pressed.connect(func(): resume_requested.emit())
+	sound_button.pressed.connect(_on_sound_button_pressed)
 
 
 func reset(level_time: float) -> void:
@@ -20,6 +31,7 @@ func reset(level_time: float) -> void:
 	bus_timer_bar.max_value = level_time
 	bus_timer_bar.value = 0.0
 	bus_timer_bar.self_modulate = Color.WHITE
+	show_pause(false)
 
 
 func set_score(value: int) -> void:
@@ -87,3 +99,23 @@ func show_celebration(score: int, best: int, is_new_record: bool) -> void:
 
 func hide_celebration() -> void:
 	banner.hide()
+
+
+# ---------- 暂停与静音 ----------
+
+func show_pause(visible: bool) -> void:
+	paused_overlay.visible = visible
+
+
+func is_pause_shown() -> bool:
+	return paused_overlay.visible
+
+
+func set_muted(muted: bool) -> void:
+	_muted = muted
+	sound_button.text = "Sound: Off" if muted else "Sound: On"
+
+
+func _on_sound_button_pressed() -> void:
+	set_muted(not _muted)
+	mute_toggled.emit(_muted)

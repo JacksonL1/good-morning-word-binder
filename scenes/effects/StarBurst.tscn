@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2lgxhqh10wvd"]
 
 [ext_resource type="Texture2D" uid="uid://dsf12p85sdsm4" path="res://Tanghulu_rush/water.png" id="1_0sq81"]
-[ext_resource type="Script" uid="uid://b0v1chy0b2k55" path="res://StarBurst.gd" id="1_qn8k8"]
+[ext_resource type="Script" uid="uid://b0v1chy0b2k55" path="res://scenes/effects/StarBurst.gd" id="1_qn8k8"]
 
 [sub_resource type="Curve" id="Curve_0sq81"]
 _data = [Vector2(0.23404256, 1), 0.0, 0.0, 0, 0, Vector2(0.96276605, 0.04494381), 0.0, 0.0, 0, 0]

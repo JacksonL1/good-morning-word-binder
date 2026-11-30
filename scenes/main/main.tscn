@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://l01ix4wv01sy"]
+
+[ext_resource type="Script" uid="uid://dbfdj3kqkkjw5" path="res://scenes/main/Main.gd" id="1_main"]
+[ext_resource type="Texture2D" uid="uid://dydcv460mi8lr" path="res://Tanghulu_rush/bg_bedroom.jpg" id="2_bg"]
+[ext_resource type="Script" uid="uid://c02callyricgw" path="res://scenes/player/Player.gd" id="3_player"]
+[ext_resource type="Script" uid="uid://c32xw03w5us2i" path="res://scenes/effects/Shadow.gd" id="4_shadow"]
+[ext_resource type="Texture2D" uid="uid://sop3jn2173ar" path="res://Tanghulu_rush/item/waterBubble.png" id="5_clean"]
+[ext_resource type="Texture2D" uid="uid://0sbac4tabt63" path="res://Tanghulu_rush/item/dirty_water.png" id="6_d0"]
+[ext_resource type="Texture2D" uid="uid://cs0xpaxy3neya" path="res://Tanghulu_rush/item/monster_water.png" id="7_d1"]
+[ext_resource type="Texture2D" uid="uid://dk0w6esnrv3ag" path="res://Tanghulu_rush/item/soap_water.png" id="8_d2"]
+[ext_resource type="Texture2D" uid="uid://cdbruo3bm2yu7" path="res://Tanghulu_rush/hurt.png" id="9_hurt"]
+[ext_resource type="Texture2D" uid="uid://b818wcude48m1" path="res://Tanghulu_rush/jump.png" id="10_jump"]
+[ext_resource type="Texture2D" uid="uid://dueh55qyct83n" path="res://Tanghulu_rush/idle.png" id="11_idle"]
+[ext_resource type="Texture2D" uid="uid://bqirag1c4o2n0" path="res://Tanghulu_rush/run/run (1).png" id="12_run0"]
+[ext_resource type="Texture2D" uid="uid://bn2l3ysnbkpse" path="res://Tanghulu_rush/run/run (3).png" id="13_run1"]
+[ext_resource type="Texture2D" uid="uid://cnvuy6jl517no" path="res://Tanghulu_rush/run/run (5).png" id="14_run2"]
+[ext_resource type="Texture2D" uid="uid://cur8qi8g5kkku" path="res://Tanghulu_rush/run/run (7).png" id="15_run3"]
+[ext_resource type="Texture2D" uid="uid://5ugyrwsu3esn" path="res://Tanghulu_rush/run/run (9).png" id="16_run4"]
+[ext_resource type="Texture2D" uid="uid://ct5qblo5vex57" path="res://Tanghulu_rush/run/run (11).png" id="17_run5"]
+[ext_resource type="Texture2D" uid="uid://lx48wth25ieu" path="res://Tanghulu_rush/run/run (13).png" id="18_run6"]
+[ext_resource type="AudioStream" uid="uid://l2a672k64vf8" path="res://audio/jump.wav" id="19_jumpsound"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="20_hud"]
+[ext_resource type="PackedScene" path="res://ui/intro_overlay.tscn" id="21_intro"]
+[ext_resource type="PackedScene" path="res://ui/outro_overlay.tscn" id="22_outro"]
+[ext_resource type="PackedScene" path="res://ui/story_intro_panel.tscn" id="23_story"]
+[ext_resource type="PackedScene" path="res://systems/audio_director.tscn" id="24_audio"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_hurt")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_idle")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_jump")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_run0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_run1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_run2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_run3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_run4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_run5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_run6")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
+
+[node name="Main" type="Node2D"]
+position = Vector2(165, 0)
+script = ExtResource("1_main")
+clean_bubble_tex = ExtResource("5_clean")
+dirty_bubble_textures = Array[Texture2D]([ExtResource("6_d0"), ExtResource("7_d1"), ExtResource("8_d2")])
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(3665, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+scale = Vector2(0.79, 0.79)
+texture = ExtResource("2_bg")
+centered = false
+
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.98039216, 0.9411765, 0.25490198)
+
+[node name="Player" type="Node2D" parent="."]
+position = Vector2(-21, 578)
+scale = Vector2(0.75, 0.75)
+script = ExtResource("3_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+scale = Vector2(0.59799385, 0.5979939)
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle"
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("19_jumpsound")
+volume_db = -10.0
+playback_type = 0
+bus = &"SFX"
+
+[node name="Shadow" type="Node2D" parent="Player"]
+z_index = -1
+script = ExtResource("4_shadow")
+
+[node name="HUD" parent="." instance=ExtResource("20_hud")]
+
+[node name="Screens" type="CanvasLayer" parent="."]
+
+[node name="IntroOverlay" parent="Screens" instance=ExtResource("21_intro")]
+
+[node name="OutroOverlay" parent="Screens" instance=ExtResource("22_outro")]
+
+[node name="StoryIntroPanel" parent="Screens" instance=ExtResource("23_story")]
+
+[node name="AudioDirector" parent="." instance=ExtResource("24_audio")]
