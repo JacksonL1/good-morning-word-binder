@@ -7,3 +7,4 @@
 export_presets.cfg
 default_bus_layout.tres
 .editorconfig
+/.workbuddy

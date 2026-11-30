@@ -1,57 +1,42 @@
 [gd_scene format=3 uid="uid://l01ix4wv01sy"]
 
-[ext_resource type="Script" uid="uid://dbfdj3kqkkjw5" path="res://Main.gd" id="1_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://dydcv460mi8lr" path="res://Tanghulu_rush/bg_bedroom.jpg" id="1_ig7tw"]
-[ext_resource type="Texture2D" uid="uid://dcbmpsj30lnm6" path="res://Tanghulu_rush/intro/wakeup.jpg" id="2_1u8w0"]
-[ext_resource type="Texture2D" uid="uid://sop3jn2173ar" path="res://Tanghulu_rush/item/waterBubble.png" id="2_b1qrp"]
-[ext_resource type="Texture2D" uid="uid://7vjapkb56odr" path="res://Tanghulu_rush/intro/alarm.jpg" id="3_0odxb"]
-[ext_resource type="Script" uid="uid://c02callyricgw" path="res://Player.gd" id="3_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://0sbac4tabt63" path="res://Tanghulu_rush/item/dirty_water.png" id="3_come4"]
-[ext_resource type="Texture2D" uid="uid://b818wcude48m1" path="res://Tanghulu_rush/jump.png" id="4_efxa6"]
-[ext_resource type="Texture2D" uid="uid://cs0xpaxy3neya" path="res://Tanghulu_rush/item/monster_water.png" id="4_h8e4i"]
-[ext_resource type="Texture2D" uid="uid://2muc7tvwjkvu" path="res://Tanghulu_rush/intro/stretch.jpg" id="4_lswn8"]
-[ext_resource type="Texture2D" uid="uid://cdbruo3bm2yu7" path="res://Tanghulu_rush/hurt.png" id="4_ycdy4"]
-[ext_resource type="Texture2D" uid="uid://bx5m7j2tore8" path="res://Tanghulu_rush/intro/clothes.jpg" id="5_0odxb"]
-[ext_resource type="Texture2D" uid="uid://dk0w6esnrv3ag" path="res://Tanghulu_rush/item/soap_water.png" id="5_4lmeg"]
-[ext_resource type="Texture2D" uid="uid://bqirag1c4o2n0" path="res://Tanghulu_rush/run/run (1).png" id="5_dg77c"]
-[ext_resource type="Texture2D" uid="uid://b2mypioac72xi" path="res://Tanghulu_rush/wakeup/ArmsUp.jpg" id="6_qsp4k"]
-[ext_resource type="Texture2D" uid="uid://bn2l3ysnbkpse" path="res://Tanghulu_rush/run/run (3).png" id="6_ycdy4"]
-[ext_resource type="Texture2D" uid="uid://cgy0h1a80rrkg" path="res://Tanghulu_rush/wakeup/Stretch.jpg" id="7_kq58d"]
-[ext_resource type="Texture2D" uid="uid://cnvuy6jl517no" path="res://Tanghulu_rush/run/run (5).png" id="7_w48qg"]
-[ext_resource type="Texture2D" uid="uid://bi10dwoo6iy0y" path="res://Tanghulu_rush/wakeup/TouchToes.jpg" id="8_seu75"]
-[ext_resource type="Texture2D" uid="uid://cur8qi8g5kkku" path="res://Tanghulu_rush/run/run (7).png" id="8_vivmo"]
-[ext_resource type="Texture2D" uid="uid://5ugyrwsu3esn" path="res://Tanghulu_rush/run/run (9).png" id="9_2cqfq"]
-[ext_resource type="Texture2D" uid="uid://ct5qblo5vex57" path="res://Tanghulu_rush/run/run (11).png" id="10_yaehf"]
-[ext_resource type="Texture2D" uid="uid://lx48wth25ieu" path="res://Tanghulu_rush/run/run (13).png" id="11_074og"]
-[ext_resource type="AudioStream" uid="uid://idxq1nga2r0m" path="res://audio/Intro_Gulu.wav" id="13_0cp0l"]
-[ext_resource type="AudioStream" uid="uid://l2a672k64vf8" path="res://audio/jump.wav" id="13_w48qg"]
-[ext_resource type="Script" uid="uid://c32xw03w5us2i" path="res://Shadow.gd" id="14_2cqfq"]
-[ext_resource type="AudioStream" uid="uid://bv4c6w1fcyy0w" path="res://audio/intro_ready.wav" id="14_d2t1y"]
-[ext_resource type="AudioStream" uid="uid://doyg5bww4s5jd" path="res://audio/bgm.wav" id="14_vivmo"]
-[ext_resource type="AudioStream" uid="uid://g1ndfjv5fned" path="res://audio/collect.wav" id="15_2cqfq"]
-[ext_resource type="AudioStream" uid="uid://ryg2mhcptxtp" path="res://audio/Intro_tap.wav" id="15_gngh3"]
-[ext_resource type="Texture2D" uid="uid://dsf12p85sdsm4" path="res://Tanghulu_rush/water.png" id="15_yaehf"]
-[ext_resource type="AudioStream" uid="uid://dvqnvkgjnfwok" path="res://audio/intro_find.wav" id="16_0n3wm"]
-[ext_resource type="AudioStream" uid="uid://bjqb6os3i0hv1" path="res://audio/water.wav" id="16_2cqfq"]
-[ext_resource type="Texture2D" uid="uid://7fiuschealss" path="res://Tanghulu_rush/SchoolBus.png" id="16_cegan"]
-[ext_resource type="Texture2D" uid="uid://dmqg2jy1xa14i" path="res://Tanghulu_rush/school.png" id="17_82xsv"]
-[ext_resource type="AudioStream" uid="uid://p00u23vb8u6s" path="res://audio/MainMusic.wav" id="21_getpj"]
-[ext_resource type="Texture2D" uid="uid://dueh55qyct83n" path="res://Tanghulu_rush/idle.png" id="25_kq58d"]
-[ext_resource type="AudioStream" uid="uid://bxo4f6lqif1sf" path="res://audio/wakeupWater.wav" id="26_lswn8"]
-[ext_resource type="AudioStream" uid="uid://r02ao5dbv0bv" path="res://audio/tiktok.wav" id="39_come4"]
+[ext_resource type="Script" uid="uid://dbfdj3kqkkjw5" path="res://Main.gd" id="1_main"]
+[ext_resource type="Texture2D" uid="uid://dydcv460mi8lr" path="res://Tanghulu_rush/bg_bedroom.jpg" id="2_bg"]
+[ext_resource type="Script" uid="uid://c02callyricgw" path="res://Player.gd" id="3_player"]
+[ext_resource type="Script" uid="uid://c32xw03w5us2i" path="res://Shadow.gd" id="4_shadow"]
+[ext_resource type="Texture2D" uid="uid://sop3jn2173ar" path="res://Tanghulu_rush/item/waterBubble.png" id="5_clean"]
+[ext_resource type="Texture2D" uid="uid://0sbac4tabt63" path="res://Tanghulu_rush/item/dirty_water.png" id="6_d0"]
+[ext_resource type="Texture2D" uid="uid://cs0xpaxy3neya" path="res://Tanghulu_rush/item/monster_water.png" id="7_d1"]
+[ext_resource type="Texture2D" uid="uid://dk0w6esnrv3ag" path="res://Tanghulu_rush/item/soap_water.png" id="8_d2"]
+[ext_resource type="Texture2D" uid="uid://cdbruo3bm2yu7" path="res://Tanghulu_rush/hurt.png" id="9_hurt"]
+[ext_resource type="Texture2D" uid="uid://b818wcude48m1" path="res://Tanghulu_rush/jump.png" id="10_jump"]
+[ext_resource type="Texture2D" uid="uid://dueh55qyct83n" path="res://Tanghulu_rush/idle.png" id="11_idle"]
+[ext_resource type="Texture2D" uid="uid://bqirag1c4o2n0" path="res://Tanghulu_rush/run/run (1).png" id="12_run0"]
+[ext_resource type="Texture2D" uid="uid://bn2l3ysnbkpse" path="res://Tanghulu_rush/run/run (3).png" id="13_run1"]
+[ext_resource type="Texture2D" uid="uid://cnvuy6jl517no" path="res://Tanghulu_rush/run/run (5).png" id="14_run2"]
+[ext_resource type="Texture2D" uid="uid://cur8qi8g5kkku" path="res://Tanghulu_rush/run/run (7).png" id="15_run3"]
+[ext_resource type="Texture2D" uid="uid://5ugyrwsu3esn" path="res://Tanghulu_rush/run/run (9).png" id="16_run4"]
+[ext_resource type="Texture2D" uid="uid://ct5qblo5vex57" path="res://Tanghulu_rush/run/run (11).png" id="17_run5"]
+[ext_resource type="Texture2D" uid="uid://lx48wth25ieu" path="res://Tanghulu_rush/run/run (13).png" id="18_run6"]
+[ext_resource type="AudioStream" uid="uid://l2a672k64vf8" path="res://audio/jump.wav" id="19_jumpsound"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="20_hud"]
+[ext_resource type="PackedScene" path="res://ui/intro_overlay.tscn" id="21_intro"]
+[ext_resource type="PackedScene" path="res://ui/outro_overlay.tscn" id="22_outro"]
+[ext_resource type="PackedScene" path="res://ui/story_intro_panel.tscn" id="23_story"]
+[ext_resource type="PackedScene" path="res://systems/audio_director.tscn" id="24_audio"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1bjn"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(1275, 16.5)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f1bjn"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
 radius = 129.33337
 height = 258.66675
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_f1bjn"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_ycdy4")
+"texture": ExtResource("9_hurt")
 }],
 "loop": 1,
 "name": &"hurt",
@@ -59,7 +44,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("25_kq58d")
+"texture": ExtResource("11_idle")
 }],
 "loop": 1,
 "name": &"idle",
@@ -67,7 +52,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_efxa6")
+"texture": ExtResource("10_jump")
 }],
 "loop": 1,
 "name": &"jump",
@@ -75,146 +60,48 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_dg77c")
+"texture": ExtResource("12_run0")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_ycdy4")
+"texture": ExtResource("13_run1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_w48qg")
+"texture": ExtResource("14_run2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_vivmo")
+"texture": ExtResource("15_run3")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_2cqfq")
+"texture": ExtResource("16_run4")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_yaehf")
+"texture": ExtResource("17_run5")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_074og")
+"texture": ExtResource("18_run6")
 }],
 "loop": 1,
 "name": &"run",
 "speed": 8.0
 }]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1bjn"]
-content_margin_left = 18.0
-content_margin_top = 22.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(1, 0.99215686, 0.9607843, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.41960785, 0.29803923, 0.22745098, 0.19607843)
-shadow_size = 2
-shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6v34"]
-bg_color = Color(1, 0.99215686, 0.9607843, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ls8m0"]
-bg_color = Color(1, 0.81960785, 0.4, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
-bg_color = Color(0.36078432, 0.7882353, 0.56078434, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cegan"]
-bg_color = Color(0.8980392, 0.4509804, 0.25882354, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_82xsv"]
-bg_color = Color(1, 0.63529414, 0.47058824, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_seu75"]
-content_margin_left = 28.0
-content_margin_top = 20.0
-content_margin_right = 28.0
-content_margin_bottom = 20.0
-bg_color = Color(1, 0.99215686, 0.9607843, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.41960785, 0.29803923, 0.22745098, 0.19607843)
-shadow_size = 2
-shadow_offset = Vector2(0, 4)
-
-[node name="Main" type="Node2D" unique_id=519538659]
+[node name="Main" type="Node2D"]
 position = Vector2(165, 0)
-script = ExtResource("1_0xm2m")
-clean_bubble_tex = ExtResource("2_b1qrp")
-dirty_bubble_textures = Array[Texture2D]([ExtResource("3_come4"), ExtResource("4_h8e4i"), ExtResource("5_4lmeg")])
-intro_slides = Array[Texture2D]([ExtResource("2_1u8w0"), ExtResource("3_0odxb"), ExtResource("4_lswn8"), ExtResource("5_0odxb")])
-outro_slides = Array[Texture2D]([ExtResource("2_1u8w0"), ExtResource("6_qsp4k"), ExtResource("7_kq58d"), ExtResource("8_seu75")])
-outro_lyrics = Array[String](["Wake up, wake up, open your eyes!", "Stretch up high, reach for the sky!", "Hands up, hands down, touch your toes!", "Time to wake up, here we go!", "Drink, drink, drink some water!", "Sip, sip, sip, feel better!", "One, two, three, take a little sip!", "Good morning!", "I'm awake, I'm awake!", "A happy smile upon my face!", "Clap your hands, one, two, three!", "Come and sing along with me!"])
-intro_voices = Array[AudioStream]([ExtResource("13_0cp0l"), ExtResource("14_d2t1y"), ExtResource("15_gngh3"), ExtResource("16_0n3wm")])
+script = ExtResource("1_main")
+clean_bubble_tex = ExtResource("5_clean")
+dirty_bubble_textures = Array[Texture2D]([ExtResource("6_d0"), ExtResource("7_d1"), ExtResource("8_d2")])
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1147863617]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
-[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=402842241]
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
 motion_mirroring = Vector2(3665, 0)
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=245291933]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
 scale = Vector2(0.79, 0.79)
-texture = ExtResource("1_ig7tw")
+texture = ExtResource("2_bg")
 centered = false
-metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="ParallaxBackground" unique_id=1328356633]
+[node name="ColorRect" type="ColorRect" parent="ParallaxBackground"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -223,393 +110,43 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0.98039216, 0.9411765, 0.25490198)
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=239551335]
+[node name="Ground" type="StaticBody2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1968893654]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
 position = Vector2(477, 724)
-shape = SubResource("RectangleShape2D_f1bjn")
+shape = SubResource("RectangleShape2D_ground")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=282752994]
+[node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(-21, 578)
 scale = Vector2(0.75, 0.75)
-script = ExtResource("3_1bvp3")
-metadata/_edit_group_ = true
+script = ExtResource("3_player")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=770438463]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 position = Vector2(0, 21.333334)
-shape = SubResource("CapsuleShape2D_f1bjn")
+shape = SubResource("CapsuleShape2D_player")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=132644781]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
 scale = Vector2(0.59799385, 0.5979939)
-sprite_frames = SubResource("SpriteFrames_f1bjn")
+sprite_frames = SubResource("SpriteFrames_player")
 animation = &"idle"
 
-[node name="JumpSound" type="AudioStreamPlayer" parent="Player" unique_id=1704982917]
-stream = ExtResource("13_w48qg")
+[node name="JumpSound" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource("19_jumpsound")
 volume_db = -10.0
+playback_type = 0
 
-[node name="Shadow" type="Node2D" parent="Player" unique_id=1827127771]
+[node name="Shadow" type="Node2D" parent="Player"]
 z_index = -1
-script = ExtResource("14_2cqfq")
+script = ExtResource("4_shadow")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1115809376]
+[node name="HUD" parent="." instance=ExtResource("20_hud")]
 
-[node name="ScoreBoard" type="PanelContainer" parent="CanvasLayer" unique_id=1104754126]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -94.0
-offset_right = 26.0
-offset_bottom = 75.0
-grow_horizontal = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(-40, 24)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_f1bjn")
+[node name="Screens" type="CanvasLayer" parent="."]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/ScoreBoard" unique_id=663116276]
-layout_mode = 2
-theme_override_constants/separation = 10
+[node name="IntroOverlay" parent="Screens" instance=ExtResource("21_intro")]
 
-[node name="WaterIcon" type="TextureRect" parent="CanvasLayer/ScoreBoard/HBoxContainer" unique_id=614517651]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-texture = ExtResource("15_yaehf")
-expand_mode = 1
-stretch_mode = 5
+[node name="OutroOverlay" parent="Screens" instance=ExtResource("22_outro")]
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer/ScoreBoard/HBoxContainer" unique_id=1128876862]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 32
-text = "0"
-vertical_alignment = 1
+[node name="StoryIntroPanel" parent="Screens" instance=ExtResource("23_story")]
 
-[node name="BusTimerBar" type="ProgressBar" parent="CanvasLayer" unique_id=1927401066]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -40.0
-offset_right = 379.99023
-offset_bottom = 60.0
-grow_horizontal = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 32)
-mouse_filter = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_f6v34")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ls8m0")
-max_value = 50.0
-show_percentage = false
-
-[node name="BusIcon" type="TextureRect" parent="CanvasLayer/BusTimerBar" unique_id=1633257337]
-layout_mode = 1
-offset_right = 72.0
-offset_bottom = 72.0
-texture = ExtResource("16_cegan")
-expand_mode = 1
-stretch_mode = 5
-flip_h = true
-
-[node name="BusStopIcon" type="TextureRect" parent="CanvasLayer/BusTimerBar" unique_id=1003491560]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -9.990234
-offset_top = -45.0
-offset_right = 80.009766
-offset_bottom = 45.0
-grow_horizontal = 0
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("17_82xsv")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1977675233]
-
-[node name="IntroOverlay" type="Control" parent="CanvasLayer2" unique_id=2004411384]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="BgCover" type="ColorRect" parent="CanvasLayer2/IntroOverlay" unique_id=255090740]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0.99215686, 0.9607843, 1)
-
-[node name="SlideImage" type="TextureRect" parent="CanvasLayer2/IntroOverlay" unique_id=1589353582]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-stretch_mode = 6
-
-[node name="DimOverlay" type="ColorRect" parent="CanvasLayer2/IntroOverlay" unique_id=103312140]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.16862746, 0.11372549, 0.078431375, 0.39215687)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer2/IntroOverlay" unique_id=96442635]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 36
-
-[node name="SloganLabel" type="Label" parent="CanvasLayer2/IntroOverlay/VBoxContainer" unique_id=1153672556]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.99215686, 0.9607843, 1)
-theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 42
-text = "Don't just memorize words
-Learn to live"
-horizontal_alignment = 1
-
-[node name="StartButton" type="Button" parent="CanvasLayer2/IntroOverlay/VBoxContainer" unique_id=1697386231]
-custom_minimum_size = Vector2(260, 76)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 34
-theme_override_styles/normal = SubResource("StyleBoxFlat_074og")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cegan")
-theme_override_styles/hover = SubResource("StyleBoxFlat_82xsv")
-text = "   Let's Go!   "
-
-[node name="OutroOverlay" type="Control" parent="CanvasLayer2" unique_id=1973190436]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="BgCover" type="ColorRect" parent="CanvasLayer2/OutroOverlay" unique_id=2107207437]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0.99215686, 0.9607843, 1)
-
-[node name="SlideImage" type="TextureRect" parent="CanvasLayer2/OutroOverlay" unique_id=630943775]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-stretch_mode = 6
-
-[node name="DimOverlay" type="ColorRect" parent="CanvasLayer2/OutroOverlay" unique_id=862266945]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.16862746, 0.11372549, 0.078431375, 0.39215687)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer2/OutroOverlay" unique_id=1287153779]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 36
-
-[node name="LyricLabel" type="Label" parent="CanvasLayer2/OutroOverlay/VBoxContainer" unique_id=704081554]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.99215686, 0.9607843, 1)
-theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 42
-text = "Don't just memorize words
-Learn to live"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer2/OutroOverlay/VBoxContainer" unique_id=503676078]
-layout_mode = 2
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="ReplayButton" type="Button" parent="CanvasLayer2/OutroOverlay/VBoxContainer/HBoxContainer" unique_id=1147422772]
-custom_minimum_size = Vector2(260, 76)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 34
-theme_override_styles/normal = SubResource("StyleBoxFlat_074og")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cegan")
-theme_override_styles/hover = SubResource("StyleBoxFlat_82xsv")
-text = "Play Again"
-
-[node name="NextButton" type="Button" parent="CanvasLayer2/OutroOverlay/VBoxContainer/HBoxContainer" unique_id=262200559]
-custom_minimum_size = Vector2(260, 76)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 34
-theme_override_styles/normal = SubResource("StyleBoxFlat_074og")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_cegan")
-theme_override_styles/hover = SubResource("StyleBoxFlat_82xsv")
-text = "Next Level"
-
-[node name="TipLabel" type="Label" parent="CanvasLayer2/OutroOverlay/VBoxContainer" unique_id=597267525]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
-theme_override_font_sizes/font_size = 24
-
-[node name="BestScoreLabel" type="Label" parent="CanvasLayer2/OutroOverlay/VBoxContainer" unique_id=824778964]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
-theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-theme_override_font_sizes/font_size = 28
-
-[node name="StoryIntroPanel" type="Control" parent="CanvasLayer2" unique_id=1041515866]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="BgDim" type="ColorRect" parent="CanvasLayer2/StoryIntroPanel" unique_id=173859096]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0.41960785, 0.29803923, 0.22745098, 0.21568628)
-
-[node name="GuluPortrait" type="TextureRect" parent="CanvasLayer2/StoryIntroPanel" unique_id=19957378]
-layout_mode = 0
-offset_left = 369.0
-offset_top = 245.0
-offset_right = 712.0
-offset_bottom = 703.1274
-texture = ExtResource("25_kq58d")
-expand_mode = 1
-
-[node name="SpeechBubble" type="PanelContainer" parent="CanvasLayer2/StoryIntroPanel" unique_id=1106069741]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -109.0
-offset_top = 133.0
-offset_right = 351.0
-offset_bottom = 215.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_seu75")
-
-[node name="DialogueLabel" type="Label" parent="CanvasLayer2/StoryIntroPanel/SpeechBubble" unique_id=1452308088]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 0.21568628)
-theme_override_font_sizes/font_size = 30
-autowrap_mode = 2
-
-[node name="TailFill" type="Polygon2D" parent="CanvasLayer2/StoryIntroPanel/SpeechBubble" unique_id=624073282]
-position = Vector2(90.99997, 82)
-scale = Vector2(1.2380953, 1.2812499)
-color = Color(1, 0.99215686, 0.9607843, 1)
-polygon = PackedVector2Array(0, -6, 30, -6, 8.016541, 10.749329, -12, 26)
-
-[node name="TailBorder" type="Line2D" parent="CanvasLayer2/StoryIntroPanel/SpeechBubble" unique_id=813775854]
-position = Vector2(91, 82)
-points = PackedVector2Array(0, -2, -12, 26, 30, -2)
-width = 5.0
-default_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-joint_mode = 2
-
-[node name="VoicePlayer" type="AudioStreamPlayer" parent="CanvasLayer2/StoryIntroPanel" unique_id=1235957809]
-
-[node name="CelebrationLabel" type="Label" parent="CanvasLayer2" unique_id=675791098]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "YAY! Water Time Done!"
-
-[node name="CheerSound" type="AudioStreamPlayer" parent="CanvasLayer2/CelebrationLabel" unique_id=534223088]
-
-[node name="CountdownLabel" type="Label" parent="CanvasLayer2" unique_id=1828942115]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0.99215686, 0.9607843, 1)
-theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 96
-
-[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=592985466]
-stream = ExtResource("14_vivmo")
-volume_db = -10.0
-playback_type = 1
-
-[node name="CollectSound" type="AudioStreamPlayer" parent="." unique_id=356031432]
-stream = ExtResource("15_2cqfq")
-volume_db = -4.0
-playback_type = 1
-
-[node name="WordVoice" type="AudioStreamPlayer" parent="." unique_id=1078415645]
-stream = ExtResource("16_2cqfq")
-playback_type = 1
-
-[node name="IntroBGMPlayer" type="AudioStreamPlayer" parent="." unique_id=390085250]
-stream = ExtResource("21_getpj")
-playback_type = 1
-
-[node name="OutroBGMPlayer" type="AudioStreamPlayer" parent="." unique_id=2000273603]
-stream = ExtResource("26_lswn8")
-playback_type = 1
-
-[node name="WarningSound" type="AudioStreamPlayer" parent="." unique_id=447777239]
-stream = ExtResource("39_come4")
-
-[connection signal="pressed" from="CanvasLayer2/IntroOverlay/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="CanvasLayer2/OutroOverlay/VBoxContainer/HBoxContainer/ReplayButton" to="." method="_on_replay_button_pressed"]
-[connection signal="pressed" from="CanvasLayer2/OutroOverlay/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
+[node name="AudioDirector" parent="." instance=ExtResource("24_audio")]

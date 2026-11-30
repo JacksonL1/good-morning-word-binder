@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://dsf12p85sdsm4" path="res://Tanghulu_rush/water.png" id="2_water"]
+[ext_resource type="Texture2D" uid="uid://7fiuschealss" path="res://Tanghulu_rush/SchoolBus.png" id="3_bus"]
+[ext_resource type="Texture2D" uid="uid://dmqg2jy1xa14i" path="res://Tanghulu_rush/school.png" id="4_school"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 18.0
+content_margin_top = 22.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.99215686, 0.9607843, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.41960785, 0.29803923, 0.22745098, 0.19607843)
+shadow_size = 2
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barbg"]
+bg_color = Color(1, 0.99215686, 0.9607843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barfill"]
+bg_color = Color(1, 0.81960785, 0.4, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="ScoreBoard" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -94.0
+offset_right = 26.0
+offset_bottom = 75.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-40, 24)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScoreBoard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="WaterIcon" type="TextureRect" parent="ScoreBoard/HBoxContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("2_water")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="ScoreBoard/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+vertical_alignment = 1
+
+[node name="BusTimerBar" type="ProgressBar" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_right = 379.99023
+offset_bottom = 60.0
+grow_horizontal = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 32)
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_barbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_barfill")
+max_value = 50.0
+show_percentage = false
+
+[node name="BusIcon" type="TextureRect" parent="BusTimerBar"]
+layout_mode = 1
+offset_right = 72.0
+offset_bottom = 72.0
+texture = ExtResource("3_bus")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="BusStopIcon" type="TextureRect" parent="BusTimerBar"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -9.990234
+offset_top = -45.0
+offset_right = 80.009766
+offset_bottom = 45.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_school")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountdownLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.99215686, 0.9607843, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 96
+
+[node name="CelebrationLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -130.0
+offset_right = 420.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.99215686, 0.9607843, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "YAY! Water Time Done!"
+horizontal_alignment = 1
+autowrap_mode = 2

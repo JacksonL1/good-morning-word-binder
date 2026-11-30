@@ -4,6 +4,7 @@ var is_dirty: bool = false
 var move_velocity: Vector2 = Vector2.ZERO
 var wobble_time: float = 0.0
 var base_scale: Vector2 = Vector2.ONE
+var popped: bool = false # 防止触屏同时产生 touch + 模拟鼠标事件导致重复计分
 
 func setup(tex: Texture2D, dirty: bool, speed_mult: float, move_dir: Vector2) -> void:
 	is_dirty = dirty
@@ -32,8 +33,11 @@ func _process(delta: float) -> void:
 
 # 手指触屏或鼠标点击戳破泡泡
 func _input_event(_viewport, event, _shape_idx) -> void:
+	if popped:
+		return
 	if get_parent().is_game_over or get_parent().is_stunned:
 		return
 	if (event is InputEventMouseButton or event is InputEventScreenTouch) and event.is_pressed():
+		popped = true # queue_free 只是标记，同帧的第二次事件必须在这里挡掉
 		get_parent().on_bubble_popped(self)
 		queue_free()

@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/story_intro_panel.gd" id="1_story"]
+[ext_resource type="Texture2D" uid="uid://dueh55qyct83n" path="res://Tanghulu_rush/idle.png" id="2_idle"]
+[ext_resource type="AudioStream" uid="uid://idxq1nga2r0m" path="res://audio/Intro_Gulu.wav" id="3_v0"]
+[ext_resource type="AudioStream" uid="uid://bv4c6w1fcyy0w" path="res://audio/intro_ready.wav" id="4_v1"]
+[ext_resource type="AudioStream" uid="uid://ryg2mhcptxtp" path="res://audio/Intro_tap.wav" id="5_v2"]
+[ext_resource type="AudioStream" uid="uid://dvqnvkgjnfwok" path="res://audio/intro_find.wav" id="6_v3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+bg_color = Color(1, 0.99215686, 0.9607843, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.41960785, 0.29803923, 0.22745098, 0.19607843)
+shadow_size = 2
+shadow_offset = Vector2(0, 4)
+
+[node name="StoryIntroPanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_story")
+voices = Array[AudioStream]([ExtResource("3_v0"), ExtResource("4_v1"), ExtResource("5_v2"), ExtResource("6_v3")])
+
+[node name="BgDim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.41960785, 0.29803923, 0.22745098, 0.21568628)
+
+[node name="GuluPortrait" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 245.0
+offset_right = 712.0
+offset_bottom = 703.1274
+texture = ExtResource("2_idle")
+expand_mode = 1
+
+[node name="SpeechBubble" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -109.0
+offset_top = 133.0
+offset_right = 351.0
+offset_bottom = 215.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="DialogueLabel" type="Label" parent="SpeechBubble"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 2
+
+[node name="VoicePlayer" type="AudioStreamPlayer" parent="."]

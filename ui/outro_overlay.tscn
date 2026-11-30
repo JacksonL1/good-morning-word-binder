@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/outro_overlay.gd" id="1_outro"]
+[ext_resource type="Texture2D" uid="uid://dsf12p85sdsm4" path="res://Tanghulu_rush/water.png" id="3_water"]
+[ext_resource type="Texture2D" uid="uid://dcbmpsj30lnm6" path="res://Tanghulu_rush/intro/wakeup.jpg" id="4_s0"]
+[ext_resource type="Texture2D" uid="uid://b2mypioac72xi" path="res://Tanghulu_rush/wakeup/ArmsUp.jpg" id="5_s1"]
+[ext_resource type="Texture2D" uid="uid://cgy0h1a80rrkg" path="res://Tanghulu_rush/wakeup/Stretch.jpg" id="6_s2"]
+[ext_resource type="Texture2D" uid="uid://bi10dwoo6iy0y" path="res://Tanghulu_rush/wakeup/TouchToes.jpg" id="7_s3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(1, 0.99215686, 0.9607843, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.16862746, 0.11372549, 0.078431375, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0.36078432, 0.7882353, 0.56078434, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.8980392, 0.4509804, 0.25882354, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(1, 0.63529414, 0.47058824, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="OutroOverlay" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_outro")
+slides = Array[Texture2D]([ExtResource("4_s0"), ExtResource("5_s1"), ExtResource("6_s2"), ExtResource("7_s3")])
+lyrics = Array[String](["Wake up, wake up, open your eyes!", "Stretch up high, reach for the sky!", "Hands up, hands down, touch your toes!", "Time to wake up, here we go!", "Drink, drink, drink some water!", "Sip, sip, sip, feel better!", "One, two, three, take a little sip!", "Good morning!", "I'm awake, I'm awake!", "A happy smile upon my face!", "Clap your hands, one, two, three!", "Come and sing along with me!"])
+
+[node name="BgCover" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.99215686, 0.9607843, 1)
+
+[node name="SlideImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16862746, 0.11372549, 0.078431375, 0.39215687)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="ResultCard" type="PanelContainer" parent="Center/VBox"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="CardVBox" type="VBoxContainer" parent="Center/VBox/ResultCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Center/VBox/ResultCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_font_sizes/font_size = 38
+text = "Great Job!"
+horizontal_alignment = 1
+
+[node name="NewBestBadge" type="Label" parent="Center/VBox/ResultCard/CardVBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8980392, 0.4509804, 0.25882354, 1)
+theme_override_font_sizes/font_size = 26
+text = "NEW BEST!"
+horizontal_alignment = 1
+
+[node name="ScoreRow" type="HBoxContainer" parent="Center/VBox/ResultCard/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="WaterIcon" type="TextureRect" parent="Center/VBox/ResultCard/CardVBox/ScoreRow"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_water")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="Center/VBox/ResultCard/CardVBox/ScoreRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36078432, 0.7882353, 0.56078434, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 84
+text = "0"
+vertical_alignment = 1
+
+[node name="ScoreCaption" type="Label" parent="Center/VBox/ResultCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61960784, 0.49803922, 0.42745098, 1)
+theme_override_font_sizes/font_size = 20
+text = "drops of clean water"
+horizontal_alignment = 1
+
+[node name="StarsRow" type="HBoxContainer" parent="Center/VBox/ResultCard/CardVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Star1" type="Control" parent="Center/VBox/ResultCard/CardVBox/StarsRow"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Star2" type="Control" parent="Center/VBox/ResultCard/CardVBox/StarsRow"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Star3" type="Control" parent="Center/VBox/ResultCard/CardVBox/StarsRow"]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BestLabel" type="Label" parent="Center/VBox/ResultCard/CardVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_font_sizes/font_size = 24
+text = "Best Score: 0"
+horizontal_alignment = 1
+
+[node name="LyricLabel" type="Label" parent="Center/VBox"]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.99215686, 0.9607843, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="Center/VBox/ButtonRow"]
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "Play Again"
+
+[node name="NextButton" type="Button" parent="Center/VBox/ButtonRow"]
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "Next Level"
+
+[node name="TipLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81960785, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.41960785, 0.29803923, 0.22745098, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
